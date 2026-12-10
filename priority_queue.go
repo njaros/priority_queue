@@ -13,15 +13,15 @@ type PriorityQueue[T Item, O Ordering[T]] struct {
 	ord O
 }
 
-func (pq *PriorityQueue[T, O]) Push(item T) {
-	pq.base = append(pq.base, item)
+func (pq *PriorityQueue[T, O]) Push(item any) {
+	pq.base = append(pq.base, item.(T))
 }
 
 func (pq PriorityQueue[T, O]) Len() int {
 	return len(pq.base)
 }
 
-func (pq *PriorityQueue[T, O]) Pop() Item {
+func (pq *PriorityQueue[T, O]) Pop() any {
 	n := len(pq.base)
 	item := pq.base[n - 1]
 	pq.base = pq.base[0:n-1]
