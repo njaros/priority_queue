@@ -14,14 +14,12 @@ func (f fruit) Priority() int {
 	return f.cost
 }
 
-type ord struct {}
-
-func (o ord) Cmp(a, b fruit) bool {
-	return a.Priority() < b.Priority()
+func (f fruit) Cmp(o Item) bool {
+	return f.Priority() < o.Priority()
 }
 
 func Test(t *testing.T) {
-	pq := PriorityQueue[fruit, ord]{}
+	pq := PriorityQueue[fruit]{}
 	heap.Push(&pq, fruit{"banana", 3})
 	heap.Push(&pq, fruit{"apple", 4})
 	heap.Push(&pq, fruit{"fruit of the passion", 13})

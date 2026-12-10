@@ -2,36 +2,30 @@ package priorityqueue
 
 type Item interface {
 	Priority() int
+	Cmp(o Item) bool
 }
 
-type Ordering[T Item] interface {
-	Cmp(a, b T) bool
+type PriorityQueue[T Item] []T
+
+func (pq *PriorityQueue[T]) Push(item any) {
+	*pq = append(*pq, item.(T))
 }
 
-type PriorityQueue[T Item, O Ordering[T]] struct {
-	base []T
-	ord O
+func (pq PriorityQueue[T]) Len() int {
+	return len(pq)
 }
 
-func (pq *PriorityQueue[T, O]) Push(item any) {
-	pq.base = append(pq.base, item.(T))
-}
-
-func (pq PriorityQueue[T, O]) Len() int {
-	return len(pq.base)
-}
-
-func (pq *PriorityQueue[T, O]) Pop() any {
-	n := len(pq.base)
-	item := pq.base[n - 1]
-	pq.base = pq.base[0:n-1]
+func (pq *PriorityQueue[T]) Pop() any {
+	n := len(*pq)
+	item := (*pq)[n - 1]
+	*pq = (*pq)[0:n-1]
 	return item
 }
 
-func (pq PriorityQueue[T, O]) Less(i, j int) bool {
-	return pq.ord.Cmp(pq.base[i], pq.base[j])
+func (pq PriorityQueue[T]) Less(i, j int) bool {
+	return pq[i].Cmp(pq[j])
 }
 
-func (pq PriorityQueue[T, O]) Swap(i, j int) {
-	pq.base[i], pq.base[j] = pq.base[j], pq.base[i]
+func (pq PriorityQueue[T]) Swap(i, j int) {
+	pq[i], pq[j] = pq[j], pq[i]
 }
